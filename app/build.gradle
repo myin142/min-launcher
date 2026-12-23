@@ -14,15 +14,19 @@ android {
         vectorDrawables.useSupportLibrary true
     }
 
+    // keystore.properties only exists where releases are signed (the GitHub workflow), so debug builds work without it
+    def keystore = file("../keystore.properties")
     def props = new Properties()
-    file("../keystore.properties").withInputStream { props.load(it) }
+    if (keystore.exists()) keystore.withInputStream { props.load(it) }
 
     signingConfigs {
-        release {
-            storeFile file(props['storeFile'])
-            storePassword props['storePassword']
-            keyAlias props['keyAlias']
-            keyPassword props['keyPassword']
+        if (keystore.exists()) {
+            release {
+                storeFile file(props['storeFile'])
+                storePassword props['storePassword']
+                keyAlias props['keyAlias']
+                keyPassword props['keyPassword']
+            }
         }
     }
 
@@ -30,7 +34,7 @@ android {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig android.signingConfigs.release
+            if (keystore.exists()) signingConfig android.signingConfigs.release
         }
     }
     compileOptions {
