@@ -7,8 +7,8 @@ android {
         compileSdk 36
         buildToolsVersion = "36.0.0"
         targetSdkVersion 36
-        versionCode 13
-        versionName "v0.3.7"
+        versionCode 14
+        versionName "v0.4.6"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary true
     }
