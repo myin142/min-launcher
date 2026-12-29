@@ -1,13 +1,12 @@
 apply plugin: 'com.android.application'
-apply plugin: 'org.jetbrains.kotlin.android'
 
 android {
     defaultConfig {
         applicationId "io.github.myin.phone"
         minSdkVersion 34
-        compileSdk 35
-        buildToolsVersion = "35.0.0"
-        targetSdkVersion 35
+        compileSdk 36
+        buildToolsVersion = "36.0.0"
+        targetSdkVersion 36
         versionCode 13
         versionName "v0.3.7"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -42,8 +41,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     namespace 'io.github.myin.phone'
-    kotlinOptions {
-        jvmTarget = '17'
+    buildFeatures {
+        buildConfig true
     }
 }
 
